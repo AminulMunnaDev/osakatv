@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    /* 60-30-10 Design System Tokens */
+    /* 60% Dominant Neutral Canvas */
+    --surface-canvas: #FAFAF9;
+    --surface-card: #FFFFFF;
+    --surface-muted: #F4F4F2;
+    --border-subtle: #E7E5E4;
+
+    /* 30% Secondary Deep Charcoal / Obsidian */
+    --surface-obsidian: #0F1115;
+    --surface-obsidian-elevated: #171A21;
+    --ink-primary: #0F1115;
+    --ink-secondary: #57534E;
+    --ink-muted: #78716C;
+
+    /* 10% Accent Osaka Crimson */
+    --accent-crimson: #DC2626;
+    --accent-crimson-hover: #B91C1C;
+    --accent-crimson-soft: #FEF2F2;
+
+    /* shadcn / Radix tokens aligned to 60-30-10 */
+    --background: 40 14% 98%;
+    --foreground: 220 17% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 17% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 17% 7%;
+    --primary: 220 17% 7%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 40 9% 95%;
+    --secondary-foreground: 220 17% 7%;
+    --muted: 40 9% 95%;
+    --muted-foreground: 25 5% 45%;
+    --accent: 0 72% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 20 6% 90%;
+    --input: 20 6% 90%;
+    --ring: 0 72% 51%;
+    --radius: 0.75rem;
+
+    /* Header height - dynamically updated by Navbar */
+    --header-h: 88px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Lenis smooth scroll base integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100dvh;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Remove tap highlight flash on iOS */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+/* Prevent fixed Navbar from covering section titles */
+section[id] {
+  scroll-margin-top: var(--header-h, 88px);
+}
+
+/* Editorial typography helpers */
+.font-display {
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars while keeping horizontal swipe */
+.hide-scroll-bar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scroll-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Refined custom scrollbar for desktop */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 17, 21, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 17, 21, 0.32);
+}
+
+/* Safe Area Utilities for Mobile */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mt-safe {
+  margin-top: env(safe-area-inset-top, 0px);
+}
+.mb-safe {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
